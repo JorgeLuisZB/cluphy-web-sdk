@@ -155,10 +155,11 @@ export class Pages {
     }
     // An address after the `#` can have parameters too.
     path = this.settings.captureQueryParams ? path : path.split('?')[0]!;
+    const isAfterHash = path.includes('#');
     return {
       path,
-      url: `${originOf(url)}${path.startsWith('/') ? '' : '/'}${path}${this.rest(url, path.includes('#') ? '' : url.hash)}`,
-      page: `${url.pathname} ${path}`,
+      url: `${originOf(url)}${path.startsWith('/') ? '' : '/'}${path}${this.rest(url, isAfterHash ? '' : url.hash)}`,
+      page: `${url.pathname}${isAfterHash ? url.hash.split('?')[0] : ''} ${path}`,
     };
   }
 

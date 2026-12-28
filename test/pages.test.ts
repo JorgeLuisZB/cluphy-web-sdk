@@ -179,6 +179,21 @@ test('pages after the # work, without their parameters', async () => {
   );
 });
 
+test('another order after the # is another view too', async () => {
+  const browser = new FakeBrowser();
+  const page = browser.open('https://shop.test/#/orders/1');
+  page.start({ pagePath: ({ hash }) => hash.replace(/\d+/, ':id') });
+  await page.wait(1);
+  page.navigate('#/orders/2', 'Order 2');
+  await page.wait(1);
+  page.navigate('#/orders/2?tab=notes', 'Notes');
+  await page.wait(30);
+  assert.deepEqual(views(browser), [
+    ['https://shop.test/#/orders/:id', undefined, 'Title'],
+    ['https://shop.test/#/orders/:id', 'https://shop.test/#/orders/:id', 'Order 2'],
+  ]);
+});
+
 test('whole addresses do not repeat what follows the #', async () => {
   const browser = new FakeBrowser();
   const page = browser.open('https://shop.test/app?a=1#/orders?b=2');

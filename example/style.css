@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --muted: light-dark(#6b6b6b, #a3a3a3);
+  --line: light-dark(#e4e4e2, #383838);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: CanvasText;
+  color: Canvas;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+#summary {
+  font-weight: 600;
+}
+
+#checks {
+  padding: 0;
+  list-style: none;
+}
+
+#checks li {
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+}
+
+#checks small {
+  display: block;
+  padding-left: 1.75rem;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+ul {
+  padding-left: 1.25rem;
+}

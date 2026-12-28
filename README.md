@@ -90,7 +90,7 @@ person to another one, like a login, only the last one counts.
   pagePath: (url) => (url.pathname.startsWith('/orders/') ? '/orders/:id' : url.pathname)
   ```
 
-- **Apps whose pages are after the `#`** can return `url.hash || '#/'`.
+- **Apps whose pages are after the `#`** can return `url.hash || '#/'`, with the ids replaced too.
 - **By hand:** turn `trackPageviews` off and call `UxTracker.pageview()`. For something without an address, like a tab
   or a step, use `UxTracker.screen('Payment')`.
 
@@ -158,7 +158,13 @@ npm install
 npm run check    # types
 npm run bundle   # writes dist, which is in the repository because both ways to install read it from there
 npm test
+npm run example  # a page that checks the SDK in a real browser, at http://localhost:4500
 ```
+
+Open the page in each browser before a release, or `http://localhost:4500/?run` to start the checks at once. The results
+also appear in the terminal. An iPhone simulator opens the same address, and an Android phone connected by USB does too
+after `adb reverse tcp:4500 tcp:4500` and `adb reverse tcp:4501 tcp:4501`. For other phones in your network, start it with
+`npm run example -- 0.0.0.0` and open the address of your computer.
 
 Releases: write the changes in `CHANGELOG.md`, change the version in `package.json`, `src/version.ts` and this file, run
 `npm install` and `npm run bundle`, and tag it (e.g. `1.0.0-beta.1`). Never move a tag: jsDelivr keeps the first files it
