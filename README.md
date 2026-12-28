@@ -90,7 +90,7 @@ person to another one, like a login, only the last one counts.
   pagePath: (url) => (url.pathname.startsWith('/orders/') ? '/orders/:id' : url.pathname)
   ```
 
-- **Apps whose pages are after the `#`** can return `url.hash || '#/'`.
+- **Apps whose pages are after the `#`** can return `url.hash || '#/'`, with the ids replaced too.
 - **By hand:** turn `trackPageviews` off and call `UxTracker.pageview()`. For something without an address, like a tab
   or a step, use `UxTracker.screen('Payment')`.
 
