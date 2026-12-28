@@ -19,6 +19,7 @@
   "scripts": {
     "bundle": "node scripts/build.ts",
     "check": "tsc",
+    "example": "node example/server.ts",
     "test": "node --test \"test/*.test.ts\""
   },
   "devDependencies": {
