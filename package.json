@@ -1,0 +1,29 @@
+{
+  "name": "uxtracker-web-sdk",
+  "version": "1.0.0-beta.1",
+  "description": "UxTracker product analytics for websites and web apps.",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/uxtracker.d.ts",
+      "default": "./dist/uxtracker.js"
+    }
+  },
+  "types": "./dist/uxtracker.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "bundle": "node scripts/build.ts",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.2"
+  }
+}
