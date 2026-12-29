@@ -1,6 +1,6 @@
 const SERVER = `${location.protocol}//${location.hostname}:4501`;
 const PAGE = '/';
-const { UxTracker } = window;
+const { Cluphy } = window;
 const $ = (id) => document.getElementById(id);
 
 // ─── The run ────────────────────────────────────────────────────────────────
@@ -10,7 +10,7 @@ const memory = {
   get: (name, byDefault = null) => JSON.parse(sessionStorage.getItem(name)) ?? byDefault,
   set: (name, value) => sessionStorage.setItem(name, JSON.stringify(value)),
 };
-const key = () => `uxt_pk_test_${memory.get('run', 'by_hand')}`;
+const key = () => `clu_pk_test_${memory.get('run', 'by_hand')}`;
 const api = (path, options) => fetch(`/api/${path}${path.includes('?') ? '&' : '?'}key=${key()}`, options);
 
 function start() {
@@ -26,11 +26,11 @@ function go(step, address) {
 }
 
 /** What the SDK keeps in this browser. */
-const stored = () => Object.keys(localStorage).filter((name) => name.startsWith('uxtracker_'));
+const stored = () => Object.keys(localStorage).filter((name) => name.startsWith('cluphy_'));
 const forget = () => stored().forEach((name) => localStorage.removeItem(name));
 
 function initialize(options) {
-  UxTracker.initialize({ writeKey: key(), serverUrl: SERVER, debug: true, ...options });
+  Cluphy.initialize({ writeKey: key(), serverUrl: SERVER, debug: true, ...options });
 }
 
 // ─── What arrived ───────────────────────────────────────────────────────────
@@ -91,12 +91,12 @@ async function first() {
   });
 
   await check('Events, screens, people and groups', async () => {
-    UxTracker.screen('Cart');
-    UxTracker.identify('user_1', { plan: 'premium' });
-    UxTracker.group('company', 'company_1', { name: 'Acme' });
-    UxTracker.register({ app_theme: 'dark' });
-    UxTracker.track('Order completed', { total: 598.5 });
-    await UxTracker.flush();
+    Cluphy.screen('Cart');
+    Cluphy.identify('user_1', { plan: 'premium' });
+    Cluphy.group('company', 'company_1', { name: 'Acme' });
+    Cluphy.register({ app_theme: 'dark' });
+    Cluphy.track('Order completed', { total: 598.5 });
+    await Cluphy.flush();
     const { events } = await run();
     const order = events.find(({ name }) => name === 'Order completed');
     expect(order, "The event didn't arrive");
@@ -118,8 +118,8 @@ async function first() {
 
   await check('Without a connection, the events wait', async () => {
     await api('connection?is=down');
-    UxTracker.track('Without a connection');
-    await UxTracker.flush();
+    Cluphy.track('Without a connection');
+    await Cluphy.flush();
     const waiting = stored().length;
     await api('connection?is=up');
     const { events } = await run();
@@ -135,16 +135,16 @@ async function first() {
     const isFromTabs = ({ name }) => name === 'From two tabs';
     recordMany();
     tab.contentWindow.postMessage('send', '*');
-    await UxTracker.flush();
+    await Cluphy.flush();
     await arrived('Every event', isFromTabs, { count: 60, seconds: 15 });
     tab.remove();
     const repeated = (await run()).repeated.filter((name) => name === 'From two tabs').length;
-    // Without them, UxTracker is who counts each event once.
+    // Without them, Cluphy is who counts each event once.
     expect(!repeated || !navigator.locks, `${repeated} events arrived twice`);
     return navigator.locks ? undefined : `${repeated} arrived twice: this page can't use locks`;
   });
 
-  UxTracker.track('Just before leaving');
+  Cluphy.track('Just before leaving');
   go('other', '/other');
 }
 
@@ -170,10 +170,10 @@ async function back(wasKept) {
 
   await check('Opting out and in', async () => {
     const views = (await run()).events.filter(isView(PAGE)).length;
-    UxTracker.optOut();
-    UxTracker.track('After opting out');
-    expect(UxTracker.isOptedOut(), 'It is still recording');
-    UxTracker.optIn();
+    Cluphy.optOut();
+    Cluphy.track('After opting out');
+    expect(Cluphy.isOptedOut(), 'It is still recording');
+    Cluphy.optIn();
     await sent('The page view after accepting', isView(PAGE), views + 1);
     const { events } = await run();
     expect(!events.some(({ name }) => name === 'After opting out'), 'It recorded while opted out');
@@ -186,11 +186,11 @@ async function consent() {
   forget();
   initialize({ optOutByDefault: true });
   await check('Asking first: nothing is stored or sent before accepting', async () => {
-    UxTracker.track('Before accepting');
+    Cluphy.track('Before accepting');
     await wait(1000);
-    expect(!stored().length && !document.cookie && !UxTracker.distinctId(), `It stored ${stored()}`);
+    expect(!stored().length && !document.cookie && !Cluphy.distinctId(), `It stored ${stored()}`);
     expect(!(await run()).events.some(isView('/consent')), 'It sent the page view');
-    UxTracker.optIn();
+    Cluphy.optIn();
     await sent('The page view after accepting', isView('/consent'));
     expect(!(await run()).events.some(({ name }) => name === 'Before accepting'), 'It sent what came before');
   });
@@ -226,13 +226,13 @@ function done() {
 async function sent(what, isIt, count) {
   // The SDK waits a moment for the title of the page.
   await wait(400);
-  await UxTracker.flush();
+  await Cluphy.flush();
   return arrived(what, isIt, { count });
 }
 
 function recordMany() {
   for (let i = 0; i < 30; i++) {
-    UxTracker.track('From two tabs', { i });
+    Cluphy.track('From two tabs', { i });
   }
 }
 
@@ -241,7 +241,7 @@ function tab() {
   initialize({ trackPageviews: false });
   addEventListener('message', () => {
     recordMany();
-    void UxTracker.flush();
+    void Cluphy.flush();
   });
   parent.postMessage('ready', '*');
 }
@@ -260,7 +260,7 @@ function open() {
   $('run').disabled = true;
   $('by-hand').hidden = !!step;
   $('run').addEventListener('click', start);
-  $('order').addEventListener('click', () => UxTracker.track('Order completed', { total: 598.5 }));
+  $('order').addEventListener('click', () => Cluphy.track('Order completed', { total: 598.5 }));
   show();
   if (navigator.webdriver) {
     $('summary').textContent = 'This browser is automated, and the SDK records nothing in those';

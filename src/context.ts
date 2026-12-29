@@ -2,7 +2,7 @@ import type { Browser } from './browser.ts';
 import type { JsonObject } from './values.ts';
 import { VERSION } from './version.ts';
 
-export const LIBRARY = 'uxtracker-web';
+export const LIBRARY = 'cluphy-web';
 
 /** In order: most browsers also say they are another one. */
 const BROWSERS: [name: string, version: RegExp][] = [

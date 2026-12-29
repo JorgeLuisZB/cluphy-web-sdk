@@ -1,8 +1,8 @@
 /** Strings, numbers, booleans, null, dates, and lists or objects of them. */
 export type Properties = Record<string, unknown>;
 
-export interface UxTrackerConfig {
-  /** Project write key (`uxt_pk_…`). Public by design: it can only send data. */
+export interface CluphyConfig {
+  /** Project write key (`clu_pk_…`). Public by design: it can only send data. */
   writeKey: string;
   /** Address of the project's region. `https://` is required unless `debug` is on. */
   serverUrl: string;
@@ -29,11 +29,11 @@ export interface UxTrackerConfig {
 }
 
 /** Calls never throw, and those made before `initialize` are applied once it runs. */
-export interface UxTrackerClient {
+export interface CluphyClient {
   /** The SDK version sent with every event. */
   readonly version: string;
   /** Starts the SDK. Only the first call counts, and a wrong `config` is logged as an error and starts nothing. */
-  initialize(config: UxTrackerConfig): void;
+  initialize(config: CluphyConfig): void;
   /** Records an action. Names have up to 200 characters, and those starting with `$` are reserved. */
   track(name: string, properties?: Properties): void;
   /** Records the current page, for sites that turn `trackPageviews` off. */

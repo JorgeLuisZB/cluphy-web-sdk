@@ -70,7 +70,7 @@ test('never touches what the site stores', async () => {
   await page.wait(30);
   page.tracker.optOut();
   assert.deepEqual(browser.names, ['$pageview', 'A']);
-  const left = Object.entries(browser.storage()).filter(([key]) => !key.startsWith('uxtracker_'));
+  const left = Object.entries(browser.storage()).filter(([key]) => !key.startsWith('cluphy_'));
   assert.deepEqual(Object.fromEntries(left), own);
 });
 
@@ -131,9 +131,9 @@ test('a cookie domain that is not of the site is not used', async () => {
 test('damaged data does not stop it', async () => {
   const browser = new FakeBrowser();
   const page = browser.open();
-  page.win.localStorage.setItem('uxtracker_groups', '{broken');
-  page.win.localStorage.setItem('uxtracker_last_activity_at', 'yesterday');
-  browser.cookies.set('uxtracker', '%7Bbroken');
+  page.win.localStorage.setItem('cluphy_groups', '{broken');
+  page.win.localStorage.setItem('cluphy_last_activity_at', 'yesterday');
+  browser.cookies.set('cluphy', '%7Bbroken');
   page.start({ cookieDomain: '.shop.test' }).track('A');
   await page.wait(30);
   assert.deepEqual(browser.names, ['$pageview', 'A']);

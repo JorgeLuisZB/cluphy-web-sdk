@@ -8,10 +8,10 @@ const root = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.u
 export async function buildFiles(): Promise<Record<string, string>> {
   return {
     // For apps that have their own build, readable.
-    'uxtracker.js': await bundle('src/index.ts', { format: 'esm' }),
+    'cluphy.js': await bundle('src/index.ts', { format: 'esm' }),
     // For the <script> tag.
-    'uxtracker.min.js': await bundle('src/tag.ts', { format: 'iife', minify: true }),
-    'uxtracker.d.ts': `${withoutCr(readFileSync(root('src/api.ts'), 'utf8'))}\nexport declare const UxTracker: UxTrackerClient;\n`,
+    'cluphy.min.js': await bundle('src/tag.ts', { format: 'iife', minify: true }),
+    'cluphy.d.ts': `${withoutCr(readFileSync(root('src/api.ts'), 'utf8'))}\nexport declare const Cluphy: CluphyClient;\n`,
   };
 }
 

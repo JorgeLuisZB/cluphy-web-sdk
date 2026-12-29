@@ -1,6 +1,6 @@
-# UxTracker Web SDK
+# Cluphy Web SDK
 
-UxTracker product analytics for websites and web apps. Events are kept in the browser, sent in order, retried with
+Cluphy product analytics for websites and web apps. Events are kept in the browser, sent in order, retried with
 backoff, and never break your page.
 
 - **Dependencies:** none · **Types:** TypeScript included · **Browsers:** Chrome and Edge 80, Firefox 78, Safari 14.1,
@@ -11,25 +11,25 @@ backoff, and never break your page.
 **With a tag**, for any website. This is all you need to record every page view:
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/JorgeLuisZB/uxtracker-web-sdk@1.0.0-beta.1/dist/uxtracker.min.js"
-  data-write-key="uxt_pk_live_mx_…"
-  data-server-url="https://uxtracker.example.com/mx"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/JorgeLuisZB/cluphy-web-sdk@1.0.0-beta.2/dist/cluphy.min.js"
+  data-write-key="clu_pk_live_mx_…"
+  data-server-url="https://cluphy.example.com/mx"></script>
 ```
 
 **With npm**, for React, Angular, Vue and the like:
 
 ```bash
-npm install github:JorgeLuisZB/uxtracker-web-sdk#1.0.0-beta.1
+npm install github:JorgeLuisZB/cluphy-web-sdk#1.0.0-beta.2
 ```
 
 npm 12 and later only install from GitHub if your project's `.npmrc` has this line: `allow-git=root`.
 
 ```ts
-import { UxTracker } from 'uxtracker-web-sdk';
+import { Cluphy } from 'cluphy-web-sdk';
 
-UxTracker.initialize({
-  writeKey: 'uxt_pk_live_mx_…',                   // project write key
-  serverUrl: 'https://uxtracker.example.com/mx',  // your project's region
+Cluphy.initialize({
+  writeKey: 'clu_pk_live_mx_…',                // project write key
+  serverUrl: 'https://cluphy.example.com/mx',  // your project's region
 });
 ```
 
@@ -42,28 +42,28 @@ If your site has a `Content-Security-Policy`, allow the server in `connect-src`,
 ## Use
 
 ```ts
-UxTracker.track('Order completed', { order_number: 1234, total: 598.5 });
+Cluphy.track('Order completed', { order_number: 1234, total: 598.5 });
 
-UxTracker.identify('user_98231', { plan: 'premium' });      // on login; never an email or phone
-UxTracker.group('company', 'company_417', { name: 'Acme' });
-UxTracker.unsetGroup('company');
-UxTracker.register({ app_theme: 'dark' });                  // added to every later event
-UxTracker.unregister('app_theme');
+Cluphy.identify('user_98231', { plan: 'premium' });      // on login; never an email or phone
+Cluphy.group('company', 'company_417', { name: 'Acme' });
+Cluphy.unsetGroup('company');
+Cluphy.register({ app_theme: 'dark' });                  // added to every later event
+Cluphy.unregister('app_theme');
 
-UxTracker.reset();                                          // on logout
-await UxTracker.flush();                                    // send now (normally automatic)
-UxTracker.distinctId();                                     // user or anonymous id; null if nothing may be stored yet
+Cluphy.reset();                                          // on logout
+await Cluphy.flush();                                    // send now (normally automatic)
+Cluphy.distinctId();                                     // user or anonymous id; null if nothing may be stored yet
 ```
 
 No call throws, and those made before `initialize` are kept and applied later. With the tag, write
-`window.UxTracker?.track(…)`: an ad blocker may have stopped the file from loading, and your page must work anyway.
+`window.Cluphy?.track(…)`: an ad blocker may have stopped the file from loading, and your page must work anyway.
 
 ## Consent
 
 ```ts
-UxTracker.optOut();      // stops recording and deletes what wasn't sent
-UxTracker.optIn();       // records again
-UxTracker.isOptedOut();
+Cluphy.optOut();      // stops recording and deletes what wasn't sent
+Cluphy.optIn();       // records again
+Cluphy.isOptedOut();
 ```
 
 Both are remembered. If your site has to ask first, turn on `optOutByDefault`: nothing is stored or sent until `optIn()`,
@@ -91,8 +91,8 @@ person to another one, like a login, only the last one counts.
   ```
 
 - **Apps whose pages are after the `#`** can return `url.hash || '#/'`, with the ids replaced too.
-- **By hand:** turn `trackPageviews` off and call `UxTracker.pageview()`. For something without an address, like a tab
-  or a step, use `UxTracker.screen('Payment')`.
+- **By hand:** turn `trackPageviews` off and call `Cluphy.pageview()`. For something without an address, like a tab
+  or a step, use `Cluphy.screen('Payment')`.
 
 ## Campaigns
 
@@ -137,8 +137,8 @@ counts as a new visitor until `identify` is called.
 
 - Events are sent in batches of up to 100: every `flushIntervalSeconds`, when `flushAt` are queued, and when the person
   leaves or hides the page.
-- Events leave the browser's queue only when UxTracker answers that it received or refused them. What couldn't be sent
-  waits for the next page or visit. If something is sent twice, UxTracker counts it once.
+- Events leave the browser's queue only when Cluphy answers that it received or refused them. What couldn't be sent
+  waits for the next page or visit. If something is sent twice, Cluphy counts it once.
 - Server errors and network failures retry with exponential backoff (up to 5 minutes), and `429` waits for
   `Retry-After`.
 - A refused key, or a site that the key doesn't allow, stops sending in that browser for an hour without deleting
@@ -167,5 +167,5 @@ after `adb reverse tcp:4500 tcp:4500` and `adb reverse tcp:4501 tcp:4501`. For o
 `npm run example -- 0.0.0.0` and open the address of your computer.
 
 Releases: write the changes in `CHANGELOG.md`, change the version in `package.json`, `src/version.ts` and this file, run
-`npm install` and `npm run bundle`, and tag it (e.g. `1.0.0-beta.1`). Never move a tag: jsDelivr keeps the first files it
+`npm install` and `npm run bundle`, and tag it (e.g. `1.0.0-beta.2`). Never move a tag: jsDelivr keeps the first files it
 served, even if they are deleted here.

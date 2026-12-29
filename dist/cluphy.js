@@ -18,9 +18,9 @@ function newId(win) {
 // src/logger.ts
 function createLogger(console, debug) {
   return {
-    debug: (message) => debug && console.debug(`UxTracker: ${message}`),
-    warn: (message) => console.warn(`UxTracker: ${message}`),
-    error: (message) => console.error(`UxTracker: ${message}`)
+    debug: (message) => debug && console.debug(`Cluphy: ${message}`),
+    warn: (message) => console.warn(`Cluphy: ${message}`),
+    error: (message) => console.error(`Cluphy: ${message}`)
   };
 }
 
@@ -42,8 +42,8 @@ function toSettings(config) {
   };
 }
 function problemOf({ writeKey, serverUrl, debug }) {
-  if (!writeKey.startsWith("uxt_pk_")) {
-    return "writeKey must be a project write key (uxt_pk_…)";
+  if (!writeKey.startsWith("clu_pk_")) {
+    return "writeKey must be a project write key (clu_pk_…)";
   }
   if (!serverUrl.startsWith("https://") && !(debug && serverUrl.startsWith("http://"))) {
     return "serverUrl must start with https:// (http:// is only allowed with debug)";
@@ -55,10 +55,10 @@ function between(min, value, byDefault, max = Infinity) {
 }
 
 // src/version.ts
-var VERSION = "1.0.0-beta.1";
+var VERSION = "1.0.0-beta.2";
 
 // src/context.ts
-var LIBRARY = "uxtracker-web";
+var LIBRARY = "cluphy-web";
 var BROWSERS = [
   ["Facebook", /FBAV\/([\d.]+)/],
   ["Instagram", /Instagram ([\d.]+)/],
@@ -495,7 +495,7 @@ function toText2(value) {
 }
 
 // src/storage.ts
-var PREFIX = "uxtracker_";
+var PREFIX = "cluphy_";
 var LocalValues = class {
   constructor(win) {
     this.memory = /* @__PURE__ */ new Map();
@@ -536,7 +536,7 @@ function storageOf(win) {
     return null;
   }
 }
-var COOKIE = "uxtracker";
+var COOKIE = "cluphy";
 var COOKIE_SECONDS = 365 * 24 * 60 * 60;
 var SharedValues = class {
   constructor(win, domain, local, names, logger) {
@@ -644,7 +644,7 @@ var Uploader = class {
       return task();
     };
     try {
-      await locks.request("uxtracker", { ifAvailable: true }, (lock) => lock ? start() : void 0);
+      await locks.request("cluphy", { ifAvailable: true }, (lock) => lock ? start() : void 0);
     } catch {
       if (!started) {
         await task();
@@ -742,7 +742,7 @@ var Uploader = class {
     } else {
       if (status < 500 && this.attempt === 0) {
         this.logger.error(
-          `The answer (${status}) isn't from UxTracker. Check serverUrl: ${this.settings.serverUrl}. Events are kept.`
+          `The answer (${status}) isn't from Cluphy. Check serverUrl: ${this.settings.serverUrl}. Events are kept.`
         );
       }
       this.backOff();
@@ -1052,7 +1052,7 @@ function createClient(win) {
     try {
       return action();
     } catch (error) {
-      win == null ? void 0 : win.console.warn(`UxTracker: ${error}`);
+      win == null ? void 0 : win.console.warn(`Cluphy: ${error}`);
       return void 0;
     }
   }
@@ -1101,7 +1101,7 @@ function createClient(win) {
       if (!isOff) {
         safely(() => start(win, config));
       } else if (win && (config == null ? void 0 : config.debug)) {
-        win.console.debug("UxTracker: nothing is recorded in old or automated browsers");
+        win.console.debug("Cluphy: nothing is recorded in old or automated browsers");
       }
     },
     track: (name, properties) => call((ready, at) => ready.track(name, properties, at)),
@@ -1125,7 +1125,7 @@ function createClient(win) {
 }
 
 // src/index.ts
-var UxTracker = createClient(typeof window === "undefined" ? void 0 : window);
+var Cluphy = createClient(typeof window === "undefined" ? void 0 : window);
 export {
-  UxTracker
+  Cluphy
 };

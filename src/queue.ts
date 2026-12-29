@@ -10,7 +10,7 @@ const EVENT = 'event_';
 const LEFT = 'left';
 
 /**
- * The events that UxTracker hasn't confirmed, of every tab and earlier page. Each one has its own entry, so two tabs
+ * The events that Cluphy hasn't confirmed, of every tab and earlier page. Each one has its own entry, so two tabs
  * writing at the same time lose nothing. Their names put them in order.
  */
 export class EventQueue {

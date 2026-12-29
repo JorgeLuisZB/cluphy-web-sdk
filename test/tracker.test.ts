@@ -15,7 +15,7 @@ test('sends an event as the server expects it', async () => {
   await page.wait(30);
 
   const [request] = browser.requests;
-  assert.equal(request!.url, `https://i.test/mx/v1/batch?key=uxt_pk_test_mx_key&lib=uxtracker-web/${VERSION}`);
+  assert.equal(request!.url, `https://i.test/mx/v1/batch?key=clu_pk_test_mx_key&lib=cluphy-web/${VERSION}`);
   assert.deepEqual(request!.init.headers, { 'Content-Type': 'text/plain' });
   assert.equal(request!.sentAt, '2026-12-27T18:00:30.000Z');
   const [view, event] = request!.events;
@@ -29,7 +29,7 @@ test('sends an event as the server expects it', async () => {
     properties: { order_number: 1234, total: 598.5 },
   });
   assert.deepEqual(context, {
-    library: { name: 'uxtracker-web', version: VERSION },
+    library: { name: 'cluphy-web', version: VERSION },
     browser: { name: 'Chrome', version: '129.0' },
     os: { name: 'Windows' },
     device: { type: 'desktop' },
@@ -283,7 +283,7 @@ test('an error of the SDK never reaches the page', () => {
   };
   tracker.track('A', broken);
   page.tracker.track('B');
-  assert.deepEqual(page.logs, ['warn UxTracker: Error: boom']);
+  assert.deepEqual(page.logs, ['warn Cluphy: Error: boom']);
 });
 
 test('a wrong configuration does not start', async () => {
@@ -297,7 +297,7 @@ test('a wrong configuration does not start', async () => {
     const page = browser.open();
     page.start(config as Partial<typeof CONFIG>).track('A');
     await page.wait(60);
-    assert.match(page.logs[0]!, /^error UxTracker: Not started: (writeKey|serverUrl) must/);
+    assert.match(page.logs[0]!, /^error Cluphy: Not started: (writeKey|serverUrl) must/);
   }
   assert.deepEqual(browser.requests, []);
 });

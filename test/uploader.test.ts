@@ -17,7 +17,7 @@ function openWith(browser: FakeBrowser, count: number, config = {}): FakePage {
 
 const numbers = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, index) => `${from + index}`);
 const waiting = (browser: FakeBrowser) =>
-  Object.keys(browser.storage()).filter((key) => key.startsWith('uxtracker_event_')).length;
+  Object.keys(browser.storage()).filter((key) => key.startsWith('cluphy_event_')).length;
 const sizes = (browser: FakeBrowser) => browser.requests.map(({ events }) => events.length);
 
 test('sends in order, in batches of up to 100', async () => {
@@ -143,7 +143,7 @@ test('a refused key stops every page for an hour, and keeps the events', async (
     const next = openWith(browser, 1);
     await next.close();
     assert.equal(browser.requests.length, 1);
-    assert.match(page.logs.join(), new RegExp(`error UxTracker: Server refused the write key \\(${status}: .*${code}`));
+    assert.match(page.logs.join(), new RegExp(`error Cluphy: Server refused the write key \\(${status}: .*${code}`));
 
     browser.answer = accept;
     const other = openWith(browser, 1);
@@ -159,7 +159,7 @@ test('another key can send right away', async () => {
   await page.tracker.flush();
   await page.close();
   browser.answer = accept;
-  const next = openWith(browser, 0, { writeKey: 'uxt_pk_test_mx_new' });
+  const next = openWith(browser, 0, { writeKey: 'clu_pk_test_mx_new' });
   await next.wait(30);
   assert.equal(waiting(browser), 0);
 });
@@ -201,7 +201,7 @@ test('what the server will never accept is dropped', async () => {
   }
 });
 
-test('answers that are not from UxTracker keep the events, with one error', async () => {
+test('answers that are not from Cluphy keep the events, with one error', async () => {
   const strange = [
     { status: 200, body: '<html>Sign in to the Wi-Fi</html>' },
     { status: 200, body: {} },
@@ -220,7 +220,7 @@ test('answers that are not from UxTracker keep the events, with one error', asyn
     assert.ok(browser.requests.length > 5, JSON.stringify(answer));
     assert.equal(waiting(browser), 1, JSON.stringify(answer));
     assert.deepEqual(page.logs.length, 1, JSON.stringify(answer));
-    assert.match(page.logs[0]!, /isn't from UxTracker. Check serverUrl: https:\/\/i.test\/mx/);
+    assert.match(page.logs[0]!, /isn't from Cluphy. Check serverUrl: https:\/\/i.test\/mx/);
   }
 });
 
@@ -233,7 +233,7 @@ test('refused events are not sent again', async () => {
   const page = openWith(browser, 2);
   await page.wait(90);
   assert.deepEqual([sizes(browser), waiting(browser)], [[2], 0]);
-  assert.deepEqual(page.logs, ['warn UxTracker: Server rejected event x: quota_exceeded (Full)']);
+  assert.deepEqual(page.logs, ['warn Cluphy: Server rejected event x: quota_exceeded (Full)']);
 });
 
 test('waits for the connection to come back', async () => {

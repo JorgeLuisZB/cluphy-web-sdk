@@ -33,7 +33,7 @@ interface AnswerBody {
 
 /**
  * Sends the queue in order and applies the rules for the answers and the retries. Events leave the queue only when
- * UxTracker itself says so: any other answer keeps them for a later try.
+ * Cluphy itself says so: any other answer keeps them for a later try.
  */
 export class Uploader {
   private readonly win: Browser;
@@ -99,7 +99,7 @@ export class Uploader {
       return task();
     };
     try {
-      await locks.request('uxtracker', { ifAvailable: true }, (lock) => (lock ? start() : undefined));
+      await locks.request('cluphy', { ifAvailable: true }, (lock) => (lock ? start() : undefined));
     } catch {
       // Some frames can't use locks.
       if (!started) {
@@ -206,7 +206,7 @@ export class Uploader {
       if (status < 500 && this.attempt === 0) {
         // A wrong serverUrl, or a proxy that answered instead. Logged once, not in every retry.
         this.logger.error(
-          `The answer (${status}) isn't from UxTracker. Check serverUrl: ${this.settings.serverUrl}. Events are kept.`,
+          `The answer (${status}) isn't from Cluphy. Check serverUrl: ${this.settings.serverUrl}. Events are kept.`,
         );
       }
       this.backOff();
