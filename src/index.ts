@@ -1,6 +1,6 @@
-import type { UxTrackerClient } from './api.ts';
+import type { CluphyClient } from './api.ts';
 import { createClient } from './client.ts';
 
-export type { Properties, UxTrackerClient, UxTrackerConfig } from './api.ts';
+export type { Properties, CluphyClient, CluphyConfig } from './api.ts';
 
-export const UxTracker: UxTrackerClient = createClient(typeof window === 'undefined' ? undefined : window);
+export const Cluphy: CluphyClient = createClient(typeof window === 'undefined' ? undefined : window);

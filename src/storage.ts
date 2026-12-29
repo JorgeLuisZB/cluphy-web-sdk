@@ -7,7 +7,7 @@ export interface KeyValues {
   set(key: string, value: string | null): void;
 }
 
-const PREFIX = 'uxtracker_';
+const PREFIX = 'cluphy_';
 
 /** The site's `localStorage`. What doesn't fit there, or all of it when it is blocked, lasts as long as the page. */
 export class LocalValues implements KeyValues {
@@ -59,7 +59,7 @@ function storageOf(win: Browser): Storage | null {
   }
 }
 
-const COOKIE = 'uxtracker';
+const COOKIE = 'cluphy';
 const COOKIE_SECONDS = 365 * 24 * 60 * 60;
 
 /** One cookie that every subdomain reads. Without it yet, or once it expires, what this subdomain remembers. */

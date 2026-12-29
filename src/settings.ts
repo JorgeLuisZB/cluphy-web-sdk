@@ -1,9 +1,9 @@
-import type { UxTrackerConfig } from './api.ts';
+import type { CluphyConfig } from './api.ts';
 
 /** The configuration with its defaults and limits applied. */
-export type Settings = Required<Omit<UxTrackerConfig, 'cookieDomain'>> & Pick<UxTrackerConfig, 'cookieDomain'>;
+export type Settings = Required<Omit<CluphyConfig, 'cookieDomain'>> & Pick<CluphyConfig, 'cookieDomain'>;
 
-export function toSettings(config: UxTrackerConfig): Settings {
+export function toSettings(config: CluphyConfig): Settings {
   return {
     writeKey: String(config.writeKey ?? '').trim(),
     serverUrl: String(config.serverUrl ?? '')
@@ -24,8 +24,8 @@ export function toSettings(config: UxTrackerConfig): Settings {
 
 /** Why the SDK can't run with these settings, or null when it can. */
 export function problemOf({ writeKey, serverUrl, debug }: Settings): string | null {
-  if (!writeKey.startsWith('uxt_pk_')) {
-    return 'writeKey must be a project write key (uxt_pk_…)';
+  if (!writeKey.startsWith('clu_pk_')) {
+    return 'writeKey must be a project write key (clu_pk_…)';
   }
   if (!serverUrl.startsWith('https://') && !(debug && serverUrl.startsWith('http://'))) {
     return 'serverUrl must start with https:// (http:// is only allowed with debug)';

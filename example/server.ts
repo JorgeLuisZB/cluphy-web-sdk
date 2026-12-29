@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
-/** The page with the checks, and a server of events in another port, because a site and UxTracker never share address. */
+/** The page with the checks, and a server of events in another port, because a site and Cluphy never share address. */
 const PAGE_PORT = 4500;
 const EVENTS_PORT = 4501;
 /** `npm run example -- 0.0.0.0` lets the phones of the same network open the page, with the address of this computer. */
@@ -27,7 +27,7 @@ function runOf(key: string): Run {
 }
 
 const files: Record<string, [path: string, type: string]> = {
-  '/uxtracker.min.js': ['../dist/uxtracker.min.js', 'text/javascript'],
+  '/cluphy.min.js': ['../dist/cluphy.min.js', 'text/javascript'],
   '/checks.js': ['checks.js', 'text/javascript'],
   '/style.css': ['style.css', 'text/css'],
 };

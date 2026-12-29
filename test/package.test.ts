@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 import { gzipSync } from 'node:zlib';
 import { buildFiles } from '../scripts/build.ts';
-import type { UxTrackerClient } from '../src/api.ts';
+import type { CluphyClient } from '../src/api.ts';
 import { run, toConfig } from '../src/tag.ts';
 import { VERSION } from '../src/version.ts';
 import { FakeBrowser } from './fakes.ts';
@@ -13,7 +13,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 
 test('the version is the same everywhere', () => {
   assert.equal(JSON.parse(read('package.json')).version, VERSION);
-  const versions = [...read('README.md').matchAll(/uxtracker-web-sdk[@#]([\w.-]+)/g)].map(([, version]) => version);
+  const versions = [...read('README.md').matchAll(/cluphy-web-sdk[@#]([\w.-]+)/g)].map(([, version]) => version);
   assert.deepEqual(versions, [VERSION, VERSION]);
 });
 
@@ -31,13 +31,13 @@ test('installing it from GitHub downloads nothing else', () => {
 });
 
 test('the file of the tag stays small', () => {
-  const kilobytes = gzipSync(read('dist/uxtracker.min.js'), { level: 9 }).length / 1024;
+  const kilobytes = gzipSync(read('dist/cluphy.min.js'), { level: 9 }).length / 1024;
   assert.ok(kilobytes < 8, `${kilobytes.toFixed(1)} KB`);
 });
 
 test('reads the options of the tag', () => {
   const data = {
-    writeKey: 'uxt_pk_1',
+    writeKey: 'clu_pk_1',
     serverUrl: 'https://i.test',
     flushAt: '10',
     debug: '',
@@ -45,7 +45,7 @@ test('reads the options of the tag', () => {
     cookieDomain: '.x.test',
   };
   assert.deepEqual(toConfig(data), {
-    writeKey: 'uxt_pk_1',
+    writeKey: 'clu_pk_1',
     serverUrl: 'https://i.test',
     flushAt: 10,
     debug: true,
@@ -57,18 +57,18 @@ test('reads the options of the tag', () => {
 test('the built tag records the page on its own', async () => {
   const browser = new FakeBrowser();
   const page = browser.open();
-  const currentScript = { dataset: { writeKey: 'uxt_pk_test_mx_key', serverUrl: 'https://i.test/mx' } };
+  const currentScript = { dataset: { writeKey: 'clu_pk_test_mx_key', serverUrl: 'https://i.test/mx' } };
   Object.assign(page.document, { currentScript });
   const context = vm.createContext({ window: page.win, URL, URLSearchParams, TextEncoder, AbortController });
-  vm.runInContext(read('dist/uxtracker.min.js'), context);
-  const { UxTracker } = page.win as unknown as { UxTracker: UxTrackerClient };
-  UxTracker.track('A');
+  vm.runInContext(read('dist/cluphy.min.js'), context);
+  const { Cluphy } = page.win as unknown as { Cluphy: CluphyClient };
+  Cluphy.track('A');
   await page.wait(30);
   assert.deepEqual(browser.names, ['$pageview', 'A']);
 
   // Twice in the same page.
-  vm.runInContext(read('dist/uxtracker.min.js'), context);
-  assert.equal((page.win as unknown as { UxTracker: UxTrackerClient }).UxTracker, UxTracker);
+  vm.runInContext(read('dist/cluphy.min.js'), context);
+  assert.equal((page.win as unknown as { Cluphy: CluphyClient }).Cluphy, Cluphy);
 });
 
 test('without a key the tag waits for initialize', () => {

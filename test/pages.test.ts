@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { UxTrackerConfig } from '../src/api.ts';
+import type { CluphyConfig } from '../src/api.ts';
 import { FakeBrowser, type FakePage } from './fakes.ts';
 
 /** The page views recorded, as [address, page before, title]. */
@@ -10,7 +10,7 @@ function views(browser: FakeBrowser): (string | undefined)[][] {
     .map(({ properties: { $url, $referrer, $title } }) => [$url, $referrer, $title]);
 }
 
-async function openShop(browser: FakeBrowser, config: Partial<UxTrackerConfig> = {}): Promise<FakePage> {
+async function openShop(browser: FakeBrowser, config: Partial<CluphyConfig> = {}): Promise<FakePage> {
   const page = browser.open('https://shop.test/');
   page.start(config);
   await page.wait(1);

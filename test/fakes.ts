@@ -1,10 +1,10 @@
-import type { UxTrackerClient, UxTrackerConfig } from '../src/api.ts';
+import type { CluphyClient, CluphyConfig } from '../src/api.ts';
 import type { Browser } from '../src/browser.ts';
 import { createClient } from '../src/client.ts';
 
 export const CHROME =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.6668.59 Safari/537.36';
-export const CONFIG: UxTrackerConfig = { writeKey: 'uxt_pk_test_mx_key', serverUrl: 'https://i.test/mx' };
+export const CONFIG: CluphyConfig = { writeKey: 'clu_pk_test_mx_key', serverUrl: 'https://i.test/mx' };
 
 /** What the SDK sends. Tests read it as it is. */
 export type SentEvent = Record<string, any>;
@@ -95,7 +95,7 @@ interface Timer {
 export class FakePage {
   readonly browser: FakeBrowser;
   readonly win: Browser;
-  readonly tracker: UxTrackerClient;
+  readonly tracker: CluphyClient;
   readonly logs: string[] = [];
   readonly document: EventTarget & { title: string; referrer: string; visibilityState: string; prerendering?: boolean };
   private url: URL;
@@ -177,7 +177,7 @@ export class FakePage {
   }
 
   /** Starts the SDK. The first page view is recorded when the title is ready. */
-  start(config: Partial<UxTrackerConfig> = {}): UxTrackerClient {
+  start(config: Partial<CluphyConfig> = {}): CluphyClient {
     this.tracker.initialize({ ...CONFIG, ...config });
     return this.tracker;
   }

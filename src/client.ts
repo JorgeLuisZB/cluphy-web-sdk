@@ -1,4 +1,4 @@
-import type { UxTrackerClient, UxTrackerConfig } from './api.ts';
+import type { CluphyClient, CluphyConfig } from './api.ts';
 import { type Browser, isRobot, isSupported } from './browser.ts';
 import { createLogger } from './logger.ts';
 import { problemOf, toSettings } from './settings.ts';
@@ -8,7 +8,7 @@ import { VERSION } from './version.ts';
 const MAX_PENDING_CALLS = 1000;
 
 /** @param win undefined on a server, where nothing is recorded */
-export function createClient(win: Browser | undefined): UxTrackerClient {
+export function createClient(win: Browser | undefined): CluphyClient {
   const isOff = !win || !isSupported(win) || isRobot(win);
   let tracker: Tracker | null = null;
   let starting = false;
@@ -19,7 +19,7 @@ export function createClient(win: Browser | undefined): UxTrackerClient {
     try {
       return action();
     } catch (error) {
-      win?.console.warn(`UxTracker: ${error}`);
+      win?.console.warn(`Cluphy: ${error}`);
       return undefined;
     }
   }
@@ -37,7 +37,7 @@ export function createClient(win: Browser | undefined): UxTrackerClient {
     }
   }
 
-  function start(page: Browser, config: UxTrackerConfig): void {
+  function start(page: Browser, config: CluphyConfig): void {
     const settings = toSettings(config);
     const logger = createLogger(page.console, settings.debug);
     const problem = problemOf(settings);
@@ -72,7 +72,7 @@ export function createClient(win: Browser | undefined): UxTrackerClient {
       if (!isOff) {
         safely(() => start(win, config));
       } else if (win && config?.debug) {
-        win.console.debug('UxTracker: nothing is recorded in old or automated browsers');
+        win.console.debug('Cluphy: nothing is recorded in old or automated browsers');
       }
     },
     track: (name, properties) => call((ready, at) => ready.track(name, properties, at)),
